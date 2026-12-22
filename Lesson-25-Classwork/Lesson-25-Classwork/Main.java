@@ -5,17 +5,78 @@ class Main {
   void print(Object o){ System.out.println(o);}
   void printt(Object o){ System.out.print(o);}
 
-  void init(){
+  
+void init(){
 
-    // Challenge1: Read in the file Original.txt and store it in a variable
+  // Original message
+  String msg = "the big beharry";
 
-public static void main(String[] args) {
-    String original = new String(Files.readAllBytes(Paths.get("Original.txt")));
+  // Encrypt the message using number substitutions
+  String encoded = "";
 
-    System.out.println(original);
-}
-    
+  for(int x=0; x<msg.length(); x++){
+
+    char ch = msg.charAt(x);
+
+    // Convert lowercase letters to uppercase
+    ch = Character.toUpperCase(ch);
+
+    if(ch >= 'A' && ch <= 'Z'){
+
+      int num = (int)ch - 64;
+
+      // Add a zero in front of single-digit numbers
+      if(num < 10){
+        encoded += "[0" + num + "]";
+      }
+      else{
+        encoded += "[" + num + "]";
+      }
+
+    }
+    else{
+      encoded += ch;
+    }
   }
+
+  print("Original message:");
+  print(msg);
+
+  print("Encrypted message:");
+  print(encoded);
+
+
+  // DECRYPT the message
+  String decoded = "";
+
+  for(int x=0; x<encoded.length(); x++){
+
+    char ch = encoded.charAt(x);
+
+    if(ch == '['){
+
+      // Get the number between the brackets
+      int end = encoded.indexOf(']', x);
+
+      String number = encoded.substring(x+1, end);
+
+      int num = Integer.parseInt(number);
+
+      // Convert number back into a letter
+      decoded += (char)(num + 64);
+
+      x = end;
+    }
+    else{
+      decoded += ch;
+    }
+  }
+
+  print("Decoded message:");
+  print(decoded);
+
+}
+
 
    // Challenge2: 
   //  Write the function encode that takes in a string
